@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Softbox MVP</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="light" class="light"></div>
+
+  <div class="dock">
+    <div class="group"><label>Brightness</label><input id="bright" type="range" min="0" max="150" value="100"></div>
+    <div class="group"><label>Saturation</label><input id="sat" type="range" min="0" max="100" value="100"></div>
+
+    <!--  ONE swatch row: solid OR gradient (same place)  -->
+    <div class="swatches" id="swatchBar"></div>
+
+    <!--  gradient controls  -->
+    <div class="gradControls" id="gradControls" style="display:none">
+      <label>Shift</label>
+      <input id="gradShift" type="range" min="0" max="100" value="50">
+      <button class="flipBtn" id="flipBtn" title="Flip side">↔</button>
+      <div class="sidePick">
+        <button class="sideBtn active" id="whiteSide">White</button>
+        <button class="sideBtn" id="blackSide">Black</button>
+      </div>
+    </div>
+
+    <button class="tab off" id="camBtn">Camera</button>
+  </div>
+
+  <div class="modeTabs">
+    <button class="tab active" data-mode="color">Color</button>
+    <button class="tab" data-mode="gradient">Gradient</button>
+    <button class="tab" data-mode="softbox">Softbox</button>
+  </div>
+
+  <div class="camWin" id="camWin"><video id="pip" muted playsinline></video></div>
+  <button class="fsBtn" id="fsBtn">⛶</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
